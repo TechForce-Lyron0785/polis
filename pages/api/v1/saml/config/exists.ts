@@ -1,11 +1,13 @@
-import jackson from '@lib/jackson';
+// Maintain /config path for backward compatibility
+
+import jackson, { type GetConfigQuery } from '@lib/jackson';
 import { NextApiRequest, NextApiResponse } from 'next';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
-    const { apiController } = await jackson();
+    const { connectionAPIController } = await jackson();
     if (req.method === 'GET') {
-      const rsp = await apiController.getConfig(req.query as any);
+      const rsp = await connectionAPIController.getConfig(req.query as GetConfigQuery);
       if (Object.keys(rsp).length === 0) {
         res.status(404).send({});
       } else {
